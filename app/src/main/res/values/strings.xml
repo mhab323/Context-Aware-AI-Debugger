@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">AI Debugger Demo</string>
+    <string name="sdk_status">SDK initialized, %1$d pending crash reports found</string>
+    <string name="sdk_status_placeholder">SDK status…</string>
+    <string name="btn_npe">Throw NullPointerException</string>
+    <string name="btn_illegal_state">Throw IllegalStateException (custom message)</string>
+    <string name="btn_background_thread">Crash from background thread</string>
+    <string name="btn_out_of_bounds">Out of bounds crash</string>
+</resources>
