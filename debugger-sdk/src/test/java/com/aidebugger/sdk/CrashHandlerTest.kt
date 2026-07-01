@@ -1,5 +1,6 @@
 package com.aidebugger.sdk
 
+import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -23,11 +24,18 @@ class CrashHandlerTest {
         }
     }
 
+    /** Stand-in for the ContextCollector snapshot wired up by DebuggerSDK. */
+    private fun fakeContextProvider(): JsonObject = JsonObject().apply {
+        addProperty("network", "WIFI")
+        addProperty("currentScreen", "FakeActivity")
+        addProperty("logcat", "06-10 17:00:00 I/Fake: line")
+    }
+
     @Test
     fun `crash creates report file with expected json fields`() {
         val pendingDir = File(tmp.root, "pending")
         val original = RecordingHandler()
-        val handler = CrashHandler(pendingDir, appVersion = "1.2.3", defaultHandler = original)
+        val handler = CrashHandler(pendingDir, "1.2.3", original, ::fakeContextProvider)
         val exception = IllegalStateException("boom")
 
         handler.uncaughtException(Thread.currentThread(), exception)
@@ -49,12 +57,11 @@ class CrashHandlerTest {
         assertEquals(Thread.currentThread().name, json.get("threadName").asString)
         assertEquals("1.2.3", json.get("appVersion").asString)
 
-        val device = json.getAsJsonObject("device")
-        assertNotNull("device object should be present", device)
-        assertTrue(device.has("model"))
-        assertTrue(device.has("manufacturer"))
-        assertTrue(device.has("osVersion"))
-        assertTrue(device.has("sdkInt"))
+        val context = json.getAsJsonObject("context")
+        assertNotNull("context object should be present", context)
+        assertEquals("WIFI", context.get("network").asString)
+        assertEquals("FakeActivity", context.get("currentScreen").asString)
+        assertTrue("logcat should be embedded in context", context.has("logcat"))
 
         // File name matches the report id.
         assertEquals("crash_${json.get("id").asString}.json", files[0].name)
@@ -73,6 +80,46 @@ class CrashHandlerTest {
         assertNotNull("original handler must be invoked", captured)
         assertEquals(thread, captured!!.first)
         assertEquals(exception, captured.second)
+    }
+
+    @Test
+    fun `crash report carries user id and tags from metadata`() {
+        val pendingDir = File(tmp.root, "pending")
+        val handler = CrashHandler(
+            pendingDir,
+            "1.2.3",
+            RecordingHandler(),
+            ::fakeContextProvider,
+            { ReportMetadata(userId = "user-7", tags = mapOf("screen" to "Checkout", "plan" to "pro")) }
+        )
+
+        handler.uncaughtException(Thread.currentThread(), IllegalStateException("boom"))
+
+        val json = JsonParser.parseString(
+            pendingDir.listFiles { f -> f.extension == "json" }!![0].readText()
+        ).asJsonObject
+        assertEquals("user-7", json.get("userId").asString)
+        val tags = json.getAsJsonObject("tags")
+        assertEquals("Checkout", tags.get("screen").asString)
+        assertEquals("pro", tags.get("plan").asString)
+    }
+
+    @Test
+    fun `report is still saved when context collection throws`() {
+        val pendingDir = File(tmp.root, "pending")
+        val original = RecordingHandler()
+        val handler = CrashHandler(pendingDir, "1.2.3", original) {
+            throw RuntimeException("context collection blew up")
+        }
+
+        handler.uncaughtException(Thread.currentThread(), IllegalStateException("boom"))
+
+        val files = pendingDir.listFiles { f -> f.extension == "json" }
+        assertEquals("report must be saved despite context failure", 1, files!!.size)
+        val json = JsonParser.parseString(files[0].readText()).asJsonObject
+        assertEquals("CRASH", json.get("triggerType").asString)
+        assertEquals(0, json.getAsJsonObject("context").size())
+        assertNotNull("original handler must still be invoked", original.captured.get())
     }
 
     @Test

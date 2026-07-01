@@ -24,6 +24,8 @@ android {
 
 dependencies {
     implementation(libs.gson)
+    // Material BottomSheetDialog for the shake-to-report UI (pulls in AppCompat).
+    implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

@@ -1,0 +1,8 @@
+<resources>
+    <string name="aidebugger_report_title">Report a problem</string>
+    <string name="aidebugger_report_subtitle">Describe what happened. Device details and recent logs are attached automatically.</string>
+    <string name="aidebugger_report_hint">What went wrong?</string>
+    <string name="aidebugger_report_send">Send report</string>
+    <string name="aidebugger_report_cancel">Cancel</string>
+    <string name="aidebugger_report_sent">Report saved</string>
+</resources>

@@ -6,4 +6,7 @@
     <string name="btn_illegal_state">Throw IllegalStateException (custom message)</string>
     <string name="btn_background_thread">Crash from background thread</string>
     <string name="btn_out_of_bounds">Out of bounds crash</string>
+    <string name="btn_manual_report">Report a bug (or shake the device)</string>
+    <string name="btn_upload">Upload pending now</string>
+    <string name="upload_started">Uploading pending reports…</string>
 </resources>

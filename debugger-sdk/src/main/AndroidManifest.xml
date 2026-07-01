@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Needed by ContextCollector to report the active network type.
+         Merged into the host app's manifest automatically. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Needed by ReportUploader (Phase B) to POST pending reports to the
+         backend. Also merged into the host app's manifest automatically. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
 </manifest>
