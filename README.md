@@ -43,7 +43,6 @@ debugger-sdk/     Android library module (the SDK)
 app/              Demo host application
 backend/          Flask backend + LLM analysis + developer portal
 docs/             Reference docs (getting started, architecture, API, schema)
-PHASES.md         Development phases and current status
 USAGE.md          SDK integration guide
 ```
 
@@ -106,14 +105,14 @@ Then open the portal at `http://localhost:5000/`. See
    thread, so crashes get diagnosed too.
 4. The developer browses reports and their AI diagnoses in the web portal.
 
-For the report JSON schema and phase-by-phase details, see **[PHASES.md](PHASES.md)**.
+For the report JSON schema, see **[docs/report-schema.md](docs/report-schema.md)**.
 
 ---
 
 ## Documentation
 
 - **[USAGE.md](USAGE.md)** — SDK integration guide and public API.
-- **[PHASES.md](PHASES.md)** — development phases, status, and report schema.
+- **[docs/report-schema.md](docs/report-schema.md)** — the report JSON schema.
 - **[backend/README.md](backend/README.md)** — backend endpoints and setup.
 - **[docs/](docs/)** — getting started, architecture, authentication, report
   schema, and troubleshooting reference.

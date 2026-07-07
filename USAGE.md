@@ -7,8 +7,7 @@ device for later analysis.
 > **Status:** report capture, context collection, shake-to-report, metadata
 > enrichment and **upload to a backend** are implemented. Reports are saved
 > locally, then POSTed to the configured endpoint on the next launch (or on
-> demand) and deleted only once the server confirms them. See `PHASES.md`,
-> Phase B.
+> demand) and deleted only once the server confirms them.
 
 ---
 
@@ -175,7 +174,7 @@ A local Flask backend for testing the pipeline end-to-end lives in `backend/`
 (`python app.py`); it also exposes `POST /analyze` for on-demand AI analysis of a
 report. See `backend/README.md`.
 
-For the full JSON schema, see **`PHASES.md` → Report schema**.
+For the full JSON schema, see **`docs/report-schema.md`**.
 
 ---
 
