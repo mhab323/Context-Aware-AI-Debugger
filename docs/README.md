@@ -22,8 +22,6 @@ This folder is the exhaustive manual. For a one-page overview see the repo-root
 | [API Reference](api-reference/README.md) | Every function, class and endpoint | Look up what a specific piece of code does |
 | [Tutorials](tutorials/README.md) | Step-by-step walkthroughs | Follow a concrete end-to-end scenario |
 | [Troubleshooting & FAQ](troubleshooting.md) | Common problems and answers | Fix something that isn't working |
-| [Contributing](contributing.md) | Build, test, code style, how to extend | Change or extend the project |
-
 ---
 
 ## The system in one paragraph
