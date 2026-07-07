@@ -31,6 +31,7 @@ The project has three parts:
 ## Demo
 
 ▶ **[Watch the full walkthrough](docs/assets/screenshots/Context-AwareDebugger_recording.mp4)** — a report is captured on the device, uploaded, diagnosed by the LLM, and browsed in the developer portal.
+
 ---
 
 ## Features
