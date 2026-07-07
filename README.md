@@ -91,7 +91,9 @@ DebuggerSDK.init(
     this,
     apiKey = "your-api-key",
     uploadUrl = "https://your-backend.example.com/reports",
+    analyzeUrl = "https://your-backend.example.com/analyze"
 )
+        
 ```
 
 See **[USAGE.md](USAGE.md)** for the full integration guide and public API.
