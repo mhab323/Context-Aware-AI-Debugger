@@ -16,9 +16,17 @@ The project has three parts:
 
 ## Screenshots
 
-| Developer portal (dashboard) | Reports list | Report + AI diagnosis |
-|---|---|---|
-| ![Portal dashboard](docs/assets/screenshots/portal-dashboard.png) | ![Reports list](docs/assets/screenshots/reports-list.png) | ![Report detail with the AI diagnosis](docs/assets/screenshots/report-detail.png) |
+**Developer portal (dashboard)**
+
+![Portal dashboard](docs/assets/screenshots/portal-dashboard.png)
+
+**Reports list**
+
+![Reports list](docs/assets/screenshots/reports-list.png)
+
+**Report + AI diagnosis**
+
+![Report detail with the AI diagnosis](docs/assets/screenshots/report-detail.png)
 
 ## Demo
 
