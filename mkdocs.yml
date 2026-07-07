@@ -1,0 +1,80 @@
+site_name: Context-Aware AI Debugger
+site_description: >-
+  Android crash & bug-reporting SDK with AI-powered root-cause analysis
+  and a developer portal.
+site_url: https://mhab323.github.io/Context-Aware-AI-Debugger/
+repo_url: https://github.com/mhab323/Context-Aware-AI-Debugger
+repo_name: mhab323/Context-Aware-AI-Debugger
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+theme:
+  name: material
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.action.edit
+    - search.suggest
+    - search.highlight
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
+
+nav:
+  - Home: README.md
+  - Getting Started: getting-started.md
+  - Architecture: architecture.md
+  - Authentication: authentication.md
+  - Report Schema: report-schema.md
+  - Troubleshooting: troubleshooting.md
+  - API Reference:
+      - Overview: api-reference/README.md
+      - SDK · Public API: api-reference/sdk-public-api.md
+      - SDK · Context: api-reference/sdk-context.md
+      - SDK · Crash: api-reference/sdk-crash.md
+      - SDK · Network: api-reference/sdk-network.md
+      - SDK · Report: api-reference/sdk-report.md
+      - SDK · UI: api-reference/sdk-ui.md
+      - Backend · HTTP API: api-reference/backend-http-api.md
+      - Backend · Modules: api-reference/backend-modules.md
+  - Tutorials:
+      - Overview: tutorials/README.md
+      - Integrate in Your App: tutorials/integrate-in-your-app.md
+      - End-to-End Walkthrough: tutorials/end-to-end-walkthrough.md

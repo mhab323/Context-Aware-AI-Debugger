@@ -89,5 +89,3 @@ Now **shake the device** (or `DebuggerSDK.showReportDialog()`), type
 - A loss-proof upload pipeline (delete-only-on-2xx, retry on next launch).
 - Server-side LLM diagnosis with the key kept off the device.
 - Both delivery modes: async (portal) and synchronous (on-screen).
-
-Use the [Video Script](../video-script.md) to turn this into a recorded demo.

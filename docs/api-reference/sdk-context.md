@@ -12,7 +12,7 @@ Collects a snapshot of device state at a point in time — embedded in reports a
 available on demand. **Every collector runs in its own `try/catch`** so one
 failing source reports `"unavailable"` instead of losing the whole snapshot.
 Source:
-[`ContextCollector.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/context/ContextCollector.kt).
+[`ContextCollector.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/context/ContextCollector.kt).
 
 ### Functions
 
@@ -56,7 +56,7 @@ Holds a `WeakReference` to the current foreground Activity, updated from the
 `ActivityLifecycleCallbacks` that `DebuggerSDK.init` registers. A weak reference so
 the SDK never leaks an Activity. Read by `ContextCollector.collectCurrentScreen`
 (to name the screen) and by `DebuggerSDK` (to host dialogs). Source:
-[`ActivityTracker.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/ui/ActivityTracker.kt).
+[`ActivityTracker.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/ui/ActivityTracker.kt).
 
 | Property | Type | Description |
 | --- | --- | --- |

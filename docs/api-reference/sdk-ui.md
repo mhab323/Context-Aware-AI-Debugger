@@ -13,7 +13,7 @@ the report sheet. (`ActivityTracker`, also in `ui/`, is documented in
 Detects a deliberate shake from the accelerometer and invokes `onShake`.
 Registered/unregistered by `DebuggerSDK` around the foreground Activity's
 resume/pause so it never drains the battery in the background. Source:
-[`ShakeDetector.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/ui/ShakeDetector.kt).
+[`ShakeDetector.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/ui/ShakeDetector.kt).
 
 Constants: `SHAKE_THRESHOLD_GRAVITY = 1.8f` g, `SHAKE_SLOP_TIME_MS = 1000L`.
 
@@ -40,7 +40,7 @@ The shake-to-report UI: a Material `BottomSheetDialog` with a free-text
 description field and Send / Cancel buttons. Uses the Activity's own theme, which
 must descend from a Material/AppCompat theme for the sheet to inflate. Fully
 guarded so it can never crash the host app. Source:
-[`ReportBottomSheet.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/ui/ReportBottomSheet.kt).
+[`ReportBottomSheet.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/ui/ReportBottomSheet.kt).
 
 ### Functions
 

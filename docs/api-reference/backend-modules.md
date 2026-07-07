@@ -8,7 +8,7 @@ helpers, the analyzer, the auth layer, and the database layer.
 
 ## `analyzer.py` — OpenAI diagnosis
 
-Source: [`analyzer.py`](../../backend/analyzer.py). Reads `OPENAI_API_KEY` on the
+Source: [`analyzer.py`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/backend/analyzer.py). Reads `OPENAI_API_KEY` on the
 server; the key never leaves the backend.
 
 | Function | Description |
@@ -24,7 +24,7 @@ Constants: `DEFAULT_MODEL` (`OPENAI_MODEL` env, default `gpt-4o`), `SYSTEM_PROMP
 
 ## `auth.py` — authentication
 
-Source: [`auth.py`](../../backend/auth.py). Full conceptual guide in
+Source: [`auth.py`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/backend/auth.py). Full conceptual guide in
 [Authentication](../authentication.md).
 
 | Function | Description |
@@ -46,7 +46,7 @@ open), `PORTAL_AUTH_ENABLED`.
 
 ## `db.py` — MongoDB store
 
-Source: [`db.py`](../../backend/db.py). A single thread-safe `MongoClient` shared
+Source: [`db.py`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/backend/db.py). A single thread-safe `MongoClient` shared
 by the request thread and the background analysis thread. Fails fast
 (`serverSelectionTimeoutMS=3000`) so the API degrades gracefully when Mongo is down.
 
@@ -66,7 +66,7 @@ Config: `MONGODB_URI` (default `mongodb://localhost:27017`), `MONGODB_DB`
 
 ## `app.py` — helpers (non-route functions)
 
-Source: [`app.py`](../../backend/app.py). The route handlers are in
+Source: [`app.py`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/backend/app.py). The route handlers are in
 [backend-http-api.md](backend-http-api.md); these are the supporting functions.
 
 | Function | Description |

@@ -69,7 +69,7 @@ Material/AppCompat theme to inflate.
 
 If your backend is plain HTTP for testing, add a network-security-config that
 whitelists the host — copy the demo's
-[`network_security_config.xml`](../../app/src/main/res/xml/network_security_config.xml)
+[`network_security_config.xml`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/app/src/main/res/xml/network_security_config.xml)
 and reference it from your `<application android:networkSecurityConfig=...>`.
 Production uses HTTPS and needs none of this.
 

@@ -12,7 +12,7 @@ disk, plus the metadata model.
 Single source of truth for how a `CrashReport` is serialized and named on disk,
 shared by the crash and manual paths so both produce an identical JSON schema.
 Source:
-[`ReportStore.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/report/ReportStore.kt).
+[`ReportStore.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/report/ReportStore.kt).
 
 ### Functions
 
@@ -38,7 +38,7 @@ counterpart of `CrashHandler`. No exception, so the exception fields are `null`
 and `userDescription` carries what the user typed. Like `CrashHandler` it takes
 injected providers, so it is JVM-testable. Context collection reads logcat, so
 callers should run `report` off the main thread. Source:
-[`ManualReporter.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/report/ManualReporter.kt).
+[`ManualReporter.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/report/ManualReporter.kt).
 
 ### Constructor
 
@@ -77,7 +77,7 @@ Immutable snapshot of host-app metadata attached to a report: the user id from
 an injected provider (mirroring the context provider) so they stay decoupled from
 `Context` and unit-testable. Captured at report time so later changes don't
 mutate an in-flight report. Source:
-[`ReportMetadata.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/report/ReportMetadata.kt).
+[`ReportMetadata.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/report/ReportMetadata.kt).
 
 | Property | Type | Description |
 | --- | --- | --- |

@@ -6,8 +6,7 @@ of device state, uploads them to a backend, and uses an LLM to diagnose the root
 cause — surfaced to the developer in a web portal.
 
 This folder is the exhaustive manual. For a one-page overview see the repo-root
-[`USAGE.md`](../USAGE.md); for the development history see
-[`PHASES.md`](../PHASES.md).
+[`USAGE.md`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/USAGE.md).
 
 ---
 
@@ -22,6 +21,7 @@ This folder is the exhaustive manual. For a one-page overview see the repo-root
 | [API Reference](api-reference/README.md) | Every function, class and endpoint | Look up what a specific piece of code does |
 | [Tutorials](tutorials/README.md) | Step-by-step walkthroughs | Follow a concrete end-to-end scenario |
 | [Troubleshooting & FAQ](troubleshooting.md) | Common problems and answers | Fix something that isn't working |
+
 ---
 
 ## The system in one paragraph

@@ -1,6 +1,6 @@
 # Backend HTTP API
 
-Every endpoint the Flask app serves, from [`backend/app.py`](../../backend/app.py).
+Every endpoint the Flask app serves, from [`backend/app.py`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/backend/app.py).
 Two groups: **API routes** (called by the SDK, protected by an API key) and
 **portal routes** (opened in a browser, protected by Basic auth). See
 [Authentication](../authentication.md) for the auth details.

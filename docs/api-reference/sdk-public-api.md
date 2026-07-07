@@ -5,7 +5,7 @@
 The single entry point host apps interact with. A Kotlin `object` (singleton). It
 orchestrates every internal piece; host apps never touch the internals directly.
 Source:
-[`DebuggerSDK.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/DebuggerSDK.kt).
+[`DebuggerSDK.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/DebuggerSDK.kt).
 
 The only other public type is [`AnalysisResult`](sdk-network.md#analysisresult),
 the result of `analyze`.

@@ -10,8 +10,8 @@ common integration mistake, so read this section carefully.
 | 2 | **Portal login** (user + password) | The browser portal (`/`, `/reports/<id>`, `/dashboard`) | The developer (a human) | `PORTAL_USER` / `PORTAL_PASSWORD` env on the server |
 | 3 | **OpenAI key** | The call from the backend to OpenAI | The backend only | `OPENAI_API_KEY` env on the server — **never** in the app |
 
-The code for all of this is in [`backend/auth.py`](../backend/auth.py) (secrets 1
-and 2) and [`backend/analyzer.py`](../backend/analyzer.py) (secret 3).
+The code for all of this is in [`backend/auth.py`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/backend/auth.py) (secrets 1
+and 2) and [`backend/analyzer.py`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/backend/analyzer.py) (secret 3).
 
 ---
 
@@ -96,7 +96,7 @@ DebuggerSDK.init(
 ```
 
 That's it. In the demo, the key is `demo-api-key-123` in
-[`DemoApplication.kt`](../app/src/main/java/com/aidebugger/demo/DemoApplication.kt),
+[`DemoApplication.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/app/src/main/java/com/aidebugger/demo/DemoApplication.kt),
 which matches the backend's default. If you change one, change the other.
 
 ---

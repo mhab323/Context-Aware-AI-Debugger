@@ -14,7 +14,7 @@ exception it synchronously writes a JSON crash report, then delegates to the
 original handler so the app still terminates normally. Depends only on `File` and
 injectable providers (not `Context`), so it is unit-tested on the JVM.
 Source:
-[`CrashHandler.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/crash/CrashHandler.kt).
+[`CrashHandler.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/crash/CrashHandler.kt).
 
 ### Constructor
 
@@ -53,7 +53,7 @@ purpose: the process is about to die, so it's the only chance to persist.
 The single report model, persisted as one JSON file. Both flavours share this
 shape, distinguished by `triggerType`. See the full field-by-field breakdown in
 [Report Schema](../report-schema.md). Source:
-[`CrashReport.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/crash/CrashReport.kt).
+[`CrashReport.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/crash/CrashReport.kt).
 
 | Property | Type | Notes |
 | --- | --- | --- |

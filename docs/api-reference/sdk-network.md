@@ -13,7 +13,7 @@ The single HTTP operation the upload pipeline needs: POST one report's JSON to a
 URL and return the status code. Behind an interface so `ReportUploader` is
 JVM-testable with a fake transport, and OkHttp/Retrofit could replace the default
 in one class. Source:
-[`Transport.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/network/Transport.kt).
+[`Transport.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/network/Transport.kt).
 
 #### `post(url, apiKey, jsonBody): Int`
 POSTs `jsonBody` to `url`, authenticating with `apiKey`.
@@ -54,7 +54,7 @@ Delivers pending reports to the backend and cleans up after itself. The
 safety-critical contract of the whole pipeline: **a report file is deleted only
 after the server confirms it with an HTTP 2xx.** Any other outcome (5xx, 4xx,
 offline) leaves the file for the next launch, so no report is lost. Source:
-[`ReportUploader.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/network/ReportUploader.kt).
+[`ReportUploader.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/network/ReportUploader.kt).
 
 ### Constructor
 
@@ -89,7 +89,7 @@ upload never throws out of the pass.
 POSTs a report to `/analyze` and returns the LLM's analysis text. Kept separate
 from `Transport`/`ReportUploader` because analysis needs the response **body** and
 a much longer read timeout for the server-side LLM round-trip. Source:
-[`AnalysisClient.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/network/AnalysisClient.kt).
+[`AnalysisClient.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/network/AnalysisClient.kt).
 
 ### Functions
 
@@ -114,7 +114,7 @@ falling back to the raw body.
 
 The outcome of `DebuggerSDK.analyze`, delivered on the main thread so callers can
 update UI directly. Source:
-[`AnalysisResult.kt`](../../debugger-sdk/src/main/java/com/aidebugger/sdk/network/AnalysisResult.kt).
+[`AnalysisResult.kt`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/network/AnalysisResult.kt).
 
 | Variant | Payload | Meaning |
 | --- | --- | --- |

@@ -5,9 +5,9 @@ by the SDK, uploaded verbatim to the backend, embedded in the OpenAI prompt, and
 displayed in the portal. This is the canonical contract between all the pieces.
 
 The data class is
-[`CrashReport`](../debugger-sdk/src/main/java/com/aidebugger/sdk/crash/CrashReport.kt);
+[`CrashReport`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/crash/CrashReport.kt);
 the device-state snapshot inside `context` is built by
-[`ContextCollector`](../debugger-sdk/src/main/java/com/aidebugger/sdk/context/ContextCollector.kt).
+[`ContextCollector`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/debugger-sdk/src/main/java/com/aidebugger/sdk/context/ContextCollector.kt).
 
 ---
 

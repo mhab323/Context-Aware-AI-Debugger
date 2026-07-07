@@ -11,4 +11,4 @@ here go deeper on specific goals.
 
 For running the backend (Docker or manual), see
 [Getting Started → Part 1](../getting-started.md#part-1--run-the-backend) and
-[`backend/README.md`](../../backend/README.md).
+[`backend/README.md`](https://github.com/mhab323/Context-Aware-AI-Debugger/blob/main/backend/README.md).
