@@ -13,14 +13,6 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <TextView
-            android:id="@+id/statusText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:textAppearance="?attr/textAppearanceBodyLarge"
-            android:text="@string/sdk_status_placeholder" />
-
         <Button
             android:id="@+id/btnNpe"
             android:layout_width="match_parent"
@@ -46,17 +38,11 @@
             android:text="@string/btn_out_of_bounds" />
 
         <Button
-            android:id="@+id/btnManualReport"
+            android:id="@+id/btnImageDemo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="@string/btn_manual_report" />
-
-        <Button
-            android:id="@+id/btnUpload"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_upload" />
+            android:text="@string/btn_image_demo" />
 
     </LinearLayout>
 </ScrollView>

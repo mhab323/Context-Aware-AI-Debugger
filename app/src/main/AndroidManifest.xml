@@ -23,6 +23,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ImageDemoActivity"
+            android:exported="false"
+            android:label="@string/image_demo_title" />
     </application>
 
 </manifest>

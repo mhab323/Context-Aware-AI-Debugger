@@ -1,0 +1,43 @@
+# Brings up MongoDB + the backend/portal together.
+#   docker compose up --build
+# The backend waits for Mongo to be healthy before starting.
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: aidebugger-mongo
+    ports:
+      - "27017:27017"          # optional: inspect from the host (Compass/mongosh)
+    volumes:
+      - mongo-data:/data/db     # persist data across restarts
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: .
+    container_name: aidebugger-backend
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017
+      - MONGODB_DB=ai_debugger
+      # Taken from the shell or backend/.env — never hard-code the key here.
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o}
+      # Auth (see auth.py). API_KEYS defaults to the demo app's key so it works
+      # out of the box; PORTAL_PASSWORD is empty by default (portal open) —
+      # set it in backend/.env to require a browser login.
+      - API_KEYS=${API_KEYS:-demo-api-key-123}
+      - PORTAL_USER=${PORTAL_USER:-admin}
+      - PORTAL_PASSWORD=${PORTAL_PASSWORD:-}
+    ports:
+      - "8080:8080"             # http://localhost:8080  (emulator: 10.0.2.2:8080)
+    volumes:
+      - ./received:/app/received  # uploaded report files also visible on the host
+
+volumes:
+  mongo-data:

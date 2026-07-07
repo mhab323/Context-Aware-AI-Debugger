@@ -1,5 +1,7 @@
 package com.aidebugger.sdk
 
+import com.aidebugger.sdk.network.ReportUploader
+import com.aidebugger.sdk.network.Transport
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

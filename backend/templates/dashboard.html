@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · AI Debugger Portal{% endblock %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Dashboard</h1>
+  <a href="/dashboard" class="text-sm px-3 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-700 transition">↻ Refresh</a>
+</div>
+
+{% if db_error %}
+<div class="mb-6 rounded-lg border border-amber-400/60 bg-amber-100 text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-300 px-4 py-3 text-sm">
+  <strong>MongoDB unreachable.</strong> The dashboard can't load until Mongo is up.
+  <div class="text-amber-700/70 dark:text-amber-400/70 text-xs mt-1 font-mono">{{ db_error }}</div>
+</div>
+{% elif not stats or stats.total == 0 %}
+<div class="text-slate-500 border border-dashed border-slate-300 dark:border-slate-800 rounded-lg p-10 text-center">
+  No data yet. Trigger a crash or shake-to-report in the app, then reload.
+</div>
+{% else %}
+
+<!-- KPI stat tiles -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+  <div class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40 p-4">
+    <div class="text-3xl font-semibold text-slate-900 dark:text-slate-100">{{ stats.total }}</div>
+    <div class="text-xs text-slate-500 mt-1">Total reports</div>
+  </div>
+  <div class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40 p-4">
+    <div class="text-3xl font-semibold text-red-500 dark:text-red-400">{{ stats.crashes }}</div>
+    <div class="text-xs text-slate-500 mt-1">Crashes <span class="text-slate-400 dark:text-slate-600">· {{ stats.manual }} manual</span></div>
+  </div>
+  <div class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40 p-4">
+    <div class="text-3xl font-semibold text-emerald-500 dark:text-emerald-400">{{ stats.diagnosed_pct }}%</div>
+    <div class="text-xs text-slate-500 mt-1">AI-diagnosed <span class="text-slate-400 dark:text-slate-600">· {{ stats.diagnosed }}/{{ stats.total }}</span></div>
+  </div>
+  <div class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40 p-4">
+    <div class="text-3xl font-semibold text-sky-500 dark:text-sky-400">{{ stats.unique_devices }}</div>
+    <div class="text-xs text-slate-500 mt-1">Unique devices</div>
+  </div>
+</div>
+
+<!-- Reports over time -->
+<section class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40 mb-6">
+  <h2 class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">Reports over time</h2>
+  <div class="p-4"><canvas id="timelineChart" height="90"></canvas></div>
+</section>
+
+<div class="grid lg:grid-cols-2 gap-6 mb-6">
+  <section class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+    <h2 class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">Top exceptions</h2>
+    <div class="p-4"><canvas id="excChart" height="160"></canvas></div>
+  </section>
+  <section class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+    <h2 class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">Reports by screen</h2>
+    <div class="p-4"><canvas id="screenChart" height="160"></canvas></div>
+  </section>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-6">
+  <section class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+    <h2 class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">Devices</h2>
+    <div class="p-4"><canvas id="deviceChart" height="200"></canvas></div>
+  </section>
+  <section class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+    <h2 class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">Android versions</h2>
+    <div class="p-4"><canvas id="osChart" height="200"></canvas></div>
+  </section>
+</div>
+
+<script>
+  const stats = {{ stats | tojson }};
+  const PALETTE = ["#6366f1", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444", "#a855f7", "#ec4899", "#14b8a6"];
+  let charts = [];
+
+  function renderCharts() {
+    const dark = document.documentElement.classList.contains("dark");
+    // Theme-dependent chart chrome
+    Chart.defaults.color = dark ? "#94a3b8" : "#475569";
+    Chart.defaults.borderColor = dark ? "rgba(148,163,184,0.12)" : "rgba(100,116,139,0.15)";
+    Chart.defaults.font.family = "ui-sans-serif, system-ui, sans-serif";
+    const segGap = dark ? "#0f172a" : "#ffffff";
+
+    charts.forEach(c => c.destroy());
+    charts = [];
+
+    const noLegend = { plugins: { legend: { display: false } } };
+
+    charts.push(new Chart(document.getElementById("timelineChart"), {
+      type: "bar",
+      data: {
+        labels: stats.timeline.labels,
+        datasets: [
+          { label: "Crashes", data: stats.timeline.crash, backgroundColor: "#ef4444" },
+          { label: "Manual",  data: stats.timeline.manual, backgroundColor: "#0ea5e9" },
+        ],
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } },
+        },
+        plugins: { legend: { position: "bottom" } },
+      },
+    }));
+
+    charts.push(new Chart(document.getElementById("excChart"), {
+      type: "bar",
+      data: { labels: stats.top_exceptions.labels, datasets: [{ data: stats.top_exceptions.values, backgroundColor: "#ef4444", borderRadius: 4 }] },
+      options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { grid: { display: false } } }, ...noLegend },
+    }));
+
+    charts.push(new Chart(document.getElementById("screenChart"), {
+      type: "bar",
+      data: { labels: stats.screens.labels, datasets: [{ data: stats.screens.values, backgroundColor: "#6366f1", borderRadius: 4 }] },
+      options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { grid: { display: false } } }, ...noLegend },
+    }));
+
+    charts.push(new Chart(document.getElementById("deviceChart"), {
+      type: "doughnut",
+      data: { labels: stats.devices.labels, datasets: [{ data: stats.devices.values, backgroundColor: PALETTE, borderColor: segGap, borderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right" } } },
+    }));
+
+    charts.push(new Chart(document.getElementById("osChart"), {
+      type: "doughnut",
+      data: { labels: stats.os.labels, datasets: [{ data: stats.os.values, backgroundColor: PALETTE, borderColor: segGap, borderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right" } } },
+    }));
+  }
+
+  renderCharts();
+  // Re-draw with the right colors when the user toggles the theme.
+  document.addEventListener("themechange", renderCharts);
+</script>
+
+{% endif %}
+{% endblock %}

@@ -1,5 +1,8 @@
 package com.aidebugger.sdk
 
+import com.aidebugger.sdk.report.ManualReporter
+import com.aidebugger.sdk.report.ReportMetadata
+import com.aidebugger.sdk.report.ReportStore
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import org.junit.Assert.assertEquals

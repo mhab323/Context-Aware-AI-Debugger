@@ -171,8 +171,9 @@ deleted only after the server confirms it with a `2xx`; if the upload fails (no
 network, server error) the file stays and is retried on the next launch, so no
 report is lost. Call `DebuggerSDK.uploadPendingReports()` to flush sooner.
 
-A local stub backend for testing the pipeline end-to-end lives in `backend/`
-(zero-dependency Node — `node server.js`); see `backend/README.md`.
+A local Flask backend for testing the pipeline end-to-end lives in `backend/`
+(`python app.py`); it also exposes `POST /analyze` for on-demand AI analysis of a
+report. See `backend/README.md`.
 
 For the full JSON schema, see **`PHASES.md` → Report schema**.
 

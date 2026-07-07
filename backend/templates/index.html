@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Reports · AI Debugger Portal{% endblock %}
+{% block content %}
+
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-xl font-semibold text-slate-900 dark:text-slate-100">
+    Reports <span class="text-slate-500 text-sm font-normal">({{ reports|length }})</span>
+  </h1>
+  <a href="/" class="text-sm px-3 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-700 transition">
+    ↻ Refresh
+  </a>
+</div>
+
+{% if db_error %}
+<div class="mb-6 rounded-lg border border-amber-400/60 bg-amber-100 text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-300 px-4 py-3 text-sm">
+  <strong>MongoDB unreachable.</strong> Uploaded reports are still saved to
+  <code class="text-amber-900 dark:text-amber-200">received/</code>, but the portal can't list them until Mongo is up.
+  <div class="text-amber-700/70 dark:text-amber-400/70 text-xs mt-1 font-mono">{{ db_error }}</div>
+</div>
+{% endif %}
+
+{% if reports %}
+<div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+  <table class="min-w-full text-sm">
+    <thead class="bg-slate-100 text-slate-500 dark:bg-slate-900 dark:text-slate-400 text-left">
+      <tr>
+        <th class="px-4 py-3 font-medium">Type</th>
+        <th class="px-4 py-3 font-medium">Summary</th>
+        <th class="px-4 py-3 font-medium">Screen</th>
+        <th class="px-4 py-3 font-medium">Received</th>
+        <th class="px-4 py-3 font-medium">Diagnosis</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+      {% for r in reports %}
+      <tr class="hover:bg-slate-100 dark:hover:bg-slate-900/60 cursor-pointer transition" onclick="location.href='/reports/{{ r.id }}'">
+        <td class="px-4 py-3">
+          {% if r.trigger_type == 'CRASH' %}
+            <span class="px-2 py-0.5 rounded text-xs bg-red-100 text-red-700 border border-red-200 dark:bg-red-500/15 dark:text-red-400 dark:border-red-500/30">CRASH</span>
+          {% else %}
+            <span class="px-2 py-0.5 rounded text-xs bg-sky-100 text-sky-700 border border-sky-200 dark:bg-sky-500/15 dark:text-sky-400 dark:border-sky-500/30">MANUAL</span>
+          {% endif %}
+        </td>
+        <td class="px-4 py-3 text-slate-800 dark:text-slate-200 max-w-md">
+          {% if r.trigger_type == 'CRASH' %}
+            <div class="font-mono text-xs text-red-600 dark:text-red-300 truncate">{{ r.exception_type or '—' }}</div>
+            {% if r.exception_message %}<div class="text-slate-500 text-xs truncate">{{ r.exception_message }}</div>{% endif %}
+          {% else %}
+            <span class="truncate">{{ r.user_description or '—' }}</span>
+          {% endif %}
+        </td>
+        <td class="px-4 py-3 text-slate-500 dark:text-slate-400">{{ r.current_screen or '—' }}</td>
+        <td class="px-4 py-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">{{ (r.received_at or '')[:19] or '—' }}</td>
+        <td class="px-4 py-3">
+          {% if r.has_analysis %}
+            <span class="px-2 py-0.5 rounded text-xs bg-emerald-100 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30">Diagnosed</span>
+          {% elif r.has_error %}
+            <span class="px-2 py-0.5 rounded text-xs bg-amber-100 text-amber-700 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30">Error</span>
+          {% else %}
+            <span class="px-2 py-0.5 rounded text-xs bg-slate-200 text-slate-600 border border-slate-300 dark:bg-slate-700/40 dark:text-slate-400 dark:border-slate-600/40">Pending</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif not db_error %}
+<div class="text-slate-500 border border-dashed border-slate-300 dark:border-slate-800 rounded-lg p-10 text-center">
+  No reports yet. Trigger a crash or shake-to-report in the app, then reload this page.
+</div>
+{% endif %}
+
+{% endblock %}

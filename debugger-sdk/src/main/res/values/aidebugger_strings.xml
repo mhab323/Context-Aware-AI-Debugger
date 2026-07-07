@@ -5,4 +5,6 @@
     <string name="aidebugger_report_send">Send report</string>
     <string name="aidebugger_report_cancel">Cancel</string>
     <string name="aidebugger_report_sent">Report saved</string>
+    <string name="aidebugger_attach_image">Attach image</string>
+    <string name="aidebugger_change_image">Change image</string>
 </resources>

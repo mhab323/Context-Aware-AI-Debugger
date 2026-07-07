@@ -6,7 +6,12 @@
     <string name="btn_illegal_state">Throw IllegalStateException (custom message)</string>
     <string name="btn_background_thread">Crash from background thread</string>
     <string name="btn_out_of_bounds">Out of bounds crash</string>
-    <string name="btn_manual_report">Report a bug (or shake the device)</string>
-    <string name="btn_upload">Upload pending now</string>
-    <string name="upload_started">Uploading pending reports…</string>
+    <string name="btn_image_demo">Open product screen (broken image demo)</string>
+
+    <string name="image_demo_title">Product screen</string>
+    <string name="image_demo_caption">This banner should show the product image.</string>
+    <string name="image_demo_loading">Loading image…</string>
+    <string name="image_demo_ok">Image loaded.</string>
+    <string name="image_demo_failed">Image failed to load (%1$s). Shake the phone and ask the AI why the image isn\'t showing.</string>
+    <string name="image_demo_hint">Shake the device to open the report sheet, then ask: \"Why isn\'t the image on this screen loading?\"</string>
 </resources>

@@ -1,2 +1,11 @@
 # Reports received from the SDK during local testing — not source.
 received/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets — holds OPENAI_API_KEY for docker compose
+.env

@@ -9,4 +9,13 @@
          backend. Also merged into the host app's manifest automatically. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <application>
+        <!-- Transparent proxy that runs the system image picker for the report
+             sheet, so the host app doesn't need to wire up onActivityResult. -->
+        <activity
+            android:name="com.aidebugger.sdk.ui.ImagePickerActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+
 </manifest>

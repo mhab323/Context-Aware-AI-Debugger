@@ -1,5 +1,7 @@
 package com.aidebugger.sdk
 
+import com.aidebugger.sdk.crash.CrashHandler
+import com.aidebugger.sdk.report.ReportMetadata
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import org.junit.Assert.assertEquals

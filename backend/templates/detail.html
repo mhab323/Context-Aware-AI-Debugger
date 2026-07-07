@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}{{ report_id }} · AI Debugger Portal{% endblock %}
+{% block content %}
+
+<a href="/" class="text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">&larr; All reports</a>
+
+<div class="mt-4 flex items-center gap-3 flex-wrap">
+  {% if report.triggerType == 'CRASH' %}
+    <span class="px-2 py-0.5 rounded text-xs bg-red-100 text-red-700 border border-red-200 dark:bg-red-500/15 dark:text-red-400 dark:border-red-500/30">CRASH</span>
+  {% else %}
+    <span class="px-2 py-0.5 rounded text-xs bg-sky-100 text-sky-700 border border-sky-200 dark:bg-sky-500/15 dark:text-sky-400 dark:border-sky-500/30">MANUAL</span>
+  {% endif %}
+  <h1 class="text-lg font-semibold text-slate-900 dark:text-slate-100">{{ title }}</h1>
+</div>
+<div class="text-xs text-slate-500 mt-1">
+  received {{ received_at }} · reported {{ report.timestamp }} · app v{{ report.appVersion }}
+</div>
+<div class="text-xs text-slate-400 dark:text-slate-600 mt-0.5 font-mono break-all">ID {{ report_id }}</div>
+
+<div class="grid lg:grid-cols-2 gap-6 mt-6 items-start">
+
+  <!-- Left column: everything in the report -->
+  <div class="space-y-6">
+
+    {% if report.triggerType == 'CRASH' %}
+    <section class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+      <h2 class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">Exception</h2>
+      <div class="p-4 space-y-2 text-sm">
+        <div><span class="text-slate-500">Type</span> <span class="font-mono text-red-600 dark:text-red-300">{{ report.exceptionType or '—' }}</span></div>
+        {% if report.exceptionMessage %}<div><span class="text-slate-500">Message</span> {{ report.exceptionMessage }}</div>{% endif %}
+        <div><span class="text-slate-500">Thread</span> <span class="font-mono">{{ report.threadName or '—' }}</span></div>
+
+        {% if crash_location %}
+        <div class="mt-3 rounded-lg border border-red-200 bg-red-50 dark:border-red-500/30 dark:bg-red-500/5 p-4">
+          <div class="text-[11px] uppercase tracking-wide text-red-500 dark:text-red-400/70 mb-1">Crashed at</div>
+          <div class="font-mono text-red-700 dark:text-red-200 text-base break-all">{{ crash_location.location }}</div>
+          <div class="font-mono text-slate-500 dark:text-slate-400 text-xs mt-1">{{ crash_location.short_class }}.{{ crash_location.method }}()</div>
+          {% if not crash_location.in_app %}
+          <div class="text-[11px] text-slate-500 mt-2">Top frame is framework code — see full trace for your app's call site.</div>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        {% if report.stackTrace %}
+        <details class="mt-2">
+          <summary class="cursor-pointer select-none text-xs text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">▸ Show full stack trace</summary>
+          <pre class="mt-2 p-3 rounded bg-slate-100 border border-slate-200 text-slate-700 dark:bg-slate-950 dark:border-slate-800 dark:text-slate-300 text-xs overflow-x-auto">{{ report.stackTrace }}</pre>
+        </details>
+        {% endif %}
+      </div>
+    </section>
+    {% else %}
+    <section class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+      <h2 class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">User report</h2>
+      <div class="p-4 text-sm text-slate-800 dark:text-slate-200">{{ report.userDescription or '—' }}</div>
+    </section>
+    {% endif %}
+
+    {% set ctx = report.context or {} %}
+    {% set dev = ctx.device or {} %}
+    {% set mem = ctx.memory or {} %}
+    {% set bat = ctx.battery or {} %}
+    {% set appinfo = ctx.app or {} %}
+    <section class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+      <h2 class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">Device &amp; context</h2>
+      <div class="p-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        <div><span class="text-slate-500">Device</span> {{ dev.manufacturer }} {{ dev.model }}</div>
+        <div><span class="text-slate-500">OS</span> {{ dev.osVersion }} (SDK {{ dev.sdkInt }})</div>
+        <div><span class="text-slate-500">Screen</span> {{ ctx.currentScreen or '—' }}</div>
+        <div><span class="text-slate-500">Network</span> {{ ctx.network or '—' }}</div>
+        <div><span class="text-slate-500">Battery</span> {{ bat.level }}%{% if bat.isCharging %} · charging{% endif %}</div>
+        <div><span class="text-slate-500">Low memory</span> {{ mem.lowMemory }}</div>
+        <div><span class="text-slate-500">Avail / total mem</span>
+          {{ mem.availMem | filesizeformat if mem.availMem is not none else '—' }} /
+          {{ mem.totalMem | filesizeformat if mem.totalMem is not none else '—' }}</div>
+        <div><span class="text-slate-500">App used mem</span>
+          {{ mem.appUsedMem | filesizeformat if mem.appUsedMem is not none else '—' }}</div>
+        <div class="col-span-2"><span class="text-slate-500">Package</span> <span class="font-mono text-xs">{{ appinfo.packageName or '—' }}</span></div>
+      </div>
+    </section>
+
+    <section class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+      <h2 class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">Metadata</h2>
+      <div class="p-4 text-sm space-y-2">
+        <div><span class="text-slate-500">User id</span> {{ report.userId or '—' }}</div>
+        <div>
+          <span class="text-slate-500">Tags</span>
+          {% if report.tags %}
+            <span class="inline-flex flex-wrap gap-1 mt-1 align-top">
+            {% for k, v in report.tags.items() %}
+              <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 dark:bg-slate-800 dark:border-slate-700 text-xs font-mono">{{ k }}={{ v }}</span>
+            {% endfor %}
+            </span>
+          {% else %}—{% endif %}
+        </div>
+      </div>
+    </section>
+
+    {% if ctx.logcat %}
+    <section class="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40">
+      <h2 class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">Logcat</h2>
+      <pre class="p-4 text-xs overflow-x-auto text-slate-600 dark:text-slate-300 max-h-96">{{ ctx.logcat }}</pre>
+    </section>
+    {% endif %}
+
+  </div>
+
+  <!-- Right column: AI diagnosis -->
+  <div class="lg:sticky lg:top-24">
+    <section class="rounded-lg border border-indigo-200 bg-indigo-50 dark:border-indigo-500/30 dark:bg-indigo-500/5">
+      <h2 class="px-4 py-2 text-sm font-semibold text-indigo-700 dark:text-indigo-300 border-b border-indigo-200 dark:border-indigo-500/20 flex items-center justify-between">
+        <span>🤖 AI diagnosis</span>
+        {% if analysis and analysis.model %}<span class="text-xs text-slate-500 font-normal font-mono">{{ analysis.model }}</span>{% endif %}
+      </h2>
+      <div class="p-4">
+        {% if analysis and analysis.analysis %}
+          <pre class="whitespace-pre-wrap text-sm text-slate-800 dark:text-slate-200 font-sans leading-relaxed">{{ analysis.analysis }}</pre>
+          {% if analysis.usage %}
+          <div class="mt-3 text-xs text-slate-500">
+            {{ analysis.usage.total_tokens }} tokens · analyzed {{ analysis.analyzed_at }}
+          </div>
+          {% endif %}
+        {% elif analysis_error %}
+          <div class="text-amber-600 dark:text-amber-400 text-sm font-medium">Analysis failed</div>
+          <pre class="whitespace-pre-wrap text-xs text-amber-700/80 dark:text-amber-300/80 mt-2">{{ analysis_error }}</pre>
+        {% else %}
+          <div class="text-slate-500 text-sm">Pending… the diagnosis runs in the background. Reload in a few seconds.</div>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+
+</div>
+{% endblock %}
