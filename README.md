@@ -4,6 +4,8 @@ An Android debugging SDK that captures crashes and user-reported problems,
 enriches each one with a snapshot of device state, uploads them to a backend,
 and uses an LLM to diagnose the root cause — surfaced in a developer web portal.
 
+📖 **Documentation site:** https://mhab323.github.io/Context-Aware-AI-Debugger/
+
 The project has three parts:
 
 | Part | Path | What it is |
@@ -134,6 +136,7 @@ For the report JSON schema, see **[docs/report-schema.md](docs/report-schema.md)
 
 ## Documentation
 
+- **[Documentation site](https://mhab323.github.io/Context-Aware-AI-Debugger/)** — the full manual, searchable, published from `docs/`.
 - **[USAGE.md](USAGE.md)** — SDK integration guide and public API.
 - **[docs/report-schema.md](docs/report-schema.md)** — the report JSON schema.
 - **[backend/README.md](backend/README.md)** — backend endpoints and setup.
